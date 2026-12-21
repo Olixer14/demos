@@ -1,116 +1,173 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сибирь — автосервис в Нижневартовске</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'sans-serif']
-          },
-          colors: {
-            graphite: '#1e1e2d',
-            accent: '#ffb800'
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <title>Сибирь – автосервис в Нижневартовске</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Manrope -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {font-family: 'Manrope', sans-serif; background:#090D16; color:#E5E7EB;}
+        .glass {background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);}
+        .gradient-primary {background:linear-gradient(135deg, #ff7e5f, #feb47b);}
+        .gradient-accent {background:linear-gradient(135deg, #00c6ff, #0072ff);}
+        .neon-btn {background:linear-gradient(135deg, #ff416c, #ff4b2b);box-shadow:0 0 10px rgba(255,65,108,.7);}
+    </style>
 </head>
-<body class="font-sans bg-graphite text-white">
-  <!-- Header -->
-  <header class="bg-gray-800 py-4">
-    <div class="container mx-auto flex items-center justify-between px-4">
-      <div>
-        <h1 class="text-2xl font-bold">Сибирь</h1>
-        <p class="text-sm text-gray-400">Нижневартовск</p>
-      </div>
-      <a href="https://wa.me/79527133640" target="_blank" class="flex items-center bg-accent text-graphite px-4 py-2 rounded hover:bg-yellow-500 transition">
-        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.49 2 2 6.49 2 12.04c0 2.12.58 4.12 1.59 5.85L2 22l4.34-1.53c1.66 1.03 3.64 1.63 5.73 1.63 5.55 0 10.04-4.49 10.04-10.04S17.59 2 12.04 2zm4.53 13.07c-.25.71-1.46 1.38-2.05 1.48-.5.09-1.14.13-2.12-.44-.99-.57-3.18-1.97-3.73-4.28-.15-.64-.16-1.21-.01-1.66.16-.48.53-.78.91-1.02.24-.15.53-.33.8-.31.26.02.55.18.86.36.31.18 2.09 1.28 2.44 2.86.35 1.58-1.03 2.94-1.21 3.13-.18.19-.37.42-.02.81.35.39 1.23 1.27 2.79 2.04.96.48 1.73.63 2.09.71.38.08.64.07.93-.04.28-.11 1.91-1.01 2.18-1.98.27-.97-.18-1.81-.34-2.05z"/></svg>
-        WhatsApp
-      </a>
-    </div>
-  </header>
+<body class="min-h-screen flex flex-col">
 
-  <!-- Hero -->
-  <section class="bg-gray-900 py-20">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-4xl md:text-5xl font-bold mb-6">Автосервис «Сибирь» — профессиональный уход за вашим авто в Нижневартовске</h2>
-      <p class="text-lg text-gray-300 mb-8">Качественный ремонт, диагностика и обслуживание любой марки автомобиля. Быстро, надежно, с гарантией.</p>
-      <a href="#services" class="inline-block bg-accent text-graphite font-semibold px-8 py-3 rounded hover:bg-yellow-500 transition">Рассчитать стоимость</a>
+<!-- Header -->
+<header class="sticky top-0 z-50 glass backdrop-blur-md py-4 px-6 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+        <i data-lucide="wrench" class="w-8 h-8 text-amber-400"></i>
+        <span class="text-2xl font-semibold text-white">Сибирь</span>
+        <span class="ml-2 px-3 py-1 text-xs rounded-full bg-amber-600 text-white">Работаем в г. Нижневартовск</span>
     </div>
-  </section>
-
-  <!-- Services -->
-  <section id="services" class="py-16">
-    <div class="container mx-auto px-4">
-      <h3 class="text-3xl font-bold text-center mb-12">Услуги и цены</h3>
-      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <!-- Service Card -->
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Замена масла</h4>
-          <p class="text-gray-400 mb-4">Полный спектр масел и фильтров</p>
-          <p class="text-2xl font-bold text-accent mb-6">2 500 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Диагностика двигателя</h4>
-          <p class="text-gray-400 mb-4">Комплексная проверка всех систем</p>
-          <p class="text-2xl font-bold text-accent mb-6">3 200 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Тормозные работы</h4>
-          <p class="text-gray-400 mb-4">Замена колодок, дисков, ремонт</p>
-          <p class="text-2xl font-bold text-accent mb-6">4 500 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Шиномонтаж</h4>
-          <p class="text-gray-400 mb-4">Балансировка, ремонт, замена</p>
-          <p class="text-2xl font-bold text-accent mb-6">1 800 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Кузовной ремонт</h4>
-          <p class="text-gray-400 mb-4">Восстановление после ДТП</p>
-          <p class="text-2xl font-bold text-accent mb-6">От 7 000 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-6 flex flex-col">
-          <h4 class="text-xl font-semibold mb-2">Электрооборудование</h4>
-          <p class="text-gray-400 mb-4">Ремонт и замена датчиков, светотехники</p>
-          <p class="text-2xl font-bold text-accent mb-6">2 800 ₽</p>
-          <a href="https://wa.me/79527133640" target="_blank" class="mt-auto bg-accent text-graphite px-4 py-2 rounded text-center hover:bg-yellow-500 transition">Записаться</a>
-        </div>
-      </div>
+    <div class="flex items-center space-x-4">
+        <a href="tel:+79527133640" class="flex items-center space-x-1 text-amber-300 hover:text-amber-100 transition">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            <span>+7 (952) 713‑36‑40</span>
+        </a>
+        <a href="https://wa.me/79527133640" target="_blank"
+           class="neon-btn text-white font-medium px-4 py-2 rounded-xl hover:opacity-90 transition">
+            <i data-lucide="message-circle" class="w-5 h-5 inline-block mr-1"></i>WhatsApp
+        </a>
     </div>
-  </section>
+</header>
 
-  <!-- Why Choose Us -->
-  <section class="bg-gray-800 py-16">
-    <div class="container mx-auto px-4">
-      <h3 class="text-3xl font-bold text-center mb-12">Почему выбирают нас</h3>
-      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4 text-center">
-        <div class="flex flex-col items-center">
-          <svg class="w-12 h-12 text-accent mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7 7h10M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-          <h4 class="font-semibold mb-2">Гарантия</h4>
-          <p class="text-gray-400">Все работы покрыты гарантией до 12 месяцев.</p>
+<!-- Hero -->
+<section class="relative h-[80vh] flex items-center justify-center text-center text-white">
+    <img src="https://images.unsplash.com/photo-1516478177765-2d2b7c6e0b5d?auto=format&fit=crop&w=1600&q=80"
+         alt="Автосервис" class="absolute inset-0 w-full h-full object-cover opacity-60">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent gradient-primary">
+            Профессиональный автосервис «Сибирь» в Нижневартовске
+        </h1>
+        <p class="text-lg mb-8">Мы заботимся о вашем авто так, как будто это наш собственный автомобиль.</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4 mb-8">
+            <div class="glass px-4 py-2 rounded-2xl">
+                <span class="block text-2xl font-semibold text-amber-300">12 месяцев</span>
+                <span class="text-sm">Гарантия</span>
+            </div>
+            <div class="glass px-4 py-2 rounded-2xl">
+                <span class="block text-2xl font-semibold text-amber-300">4.9 ★</span>
+                <span class="text-sm">Рейтинг</span>
+            </div>
+            <div class="glass px-4 py-2 rounded-2xl">
+                <span class="block text-2xl font-semibold text-amber-300">В день</span>
+                <span class="text-sm">Прием</span>
+            </div>
         </div>
-        <div class="flex flex-col items-center">
-          <svg class="w-12 h-12 text-accent mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2-1.343-2-3-2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/></svg>
-          <h4 class="font-semibold mb-2">Опыт</h4>
-          <p class="text-gray-400">Более 10 лет в обслуживании всех марок авто.</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4">
+            <button id="calcScrollBtn"
+                    class="gradient-primary text-white font-medium px-6 py-3 rounded-2xl hover:opacity-90 transition">
+                Рассчитать стоимость
+            </button>
+            <a href="https://wa.me/79527133640" target="_blank"
+               class="neon-btn font-medium px-6 py-3 rounded-2xl hover:opacity-90 transition">
+                Написать в WhatsApp
+            </a>
         </div>
-        <div class="flex flex-col items-center">
-          <svg class="w-12 h-12 text-accent mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-          <h4 class="font-semibold mb-2">Прозрачная смета</h4>
-          <p class="text-gray-400">Все цены известны до начала работ.</p>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="py-16 px-4 bg-[#0C111B]">
+    <h2 class="text-3xl font-semibold text-center text-white mb-12">Услуги и цены</h2>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
+        <!-- Service Card Template -->
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="oil-can" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Замена масла</h3>
+            <p class="flex-1 text-gray-300 mb-4">Полная замена масла с заменой фильтра и проверкой уровня.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">3 500 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Замена масла" data-price="3500">
+                    Записаться
+                </button>
+            </div>
         </div>
-        <div class="flex flex-col items-center">
-          <svg class="w-12 h-12 text-accent mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V9a2 2 0 00-2-2
+
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="car" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Диагностика двигателя</h3>
+            <p class="flex-1 text-gray-300 mb-4">Комплексная проверка всех систем двигателя.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">4 200 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Диагностика двигателя" data-price="4200">
+                    Записаться
+                </button>
+            </div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="settings" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Техническое обслуживание</h3>
+            <p class="flex-1 text-gray-300 mb-4">Полный ТО, включая замену фильтров и проверку систем.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">7 500 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Техническое обслуживание" data-price="7500">
+                    Записаться
+                </button>
+            </div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="wheel" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Ремонт подвески</h3>
+            <p class="flex-1 text-gray-300 mb-4">Замена амортизаторов, стоек и других элементов.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">9 800 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Ремонт подвески" data-price="9800">
+                    Записаться
+                </button>
+            </div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="battery" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Замена аккумулятора</h3>
+            <p class="flex-1 text-gray-300 mb-4">Подбор и установка нового аккумулятора.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">5 200 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Замена аккумулятора" data-price="5200">
+                    Записаться
+                </button>
+            </div>
+        </div>
+
+        <div class="glass p-6 rounded-2xl flex flex-col">
+            <i data-lucide="air-ventilator" class="w-10 h-10 text-emerald-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Кондиционирование</h3>
+            <p class="flex-1 text-gray-300 mb-4">Заправка и обслуживание системы климат-контроля.</p>
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl font-bold text-amber-300">3 900 ₽</span>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-500 transition"
+                        data-service="Кондиционирование" data-price="3900">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Calculator -->
+<section id="calculator" class="py-16 px-4 bg-[#090D16]">
+    <h2 class="text-3xl font-semibold text-center text-white mb-12">Онлайн‑калькулятор стоимости</h2>
+    <div class="max-w-3xl mx-auto glass p-8 rounded-2xl">
+        <form id="calcForm" class="space-y-6">
+            <fieldset class="space-y-4">
+                <legend class="text-xl font-medium text-white">Выберите услуги:</legend>
+                <label class="flex items-center space-x-3">
+                    <input type="checkbox" name="service" value="3500" data-name="Замена масла" class="w-4 h-4 text-amber-600">
+                    <span class="text-gray-200">Замена масла — 3 500
