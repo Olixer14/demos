@@ -1,81 +1,89 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Юг-ра Сервис — автосервис Сургут</title>
+  <title>Юг-ра Сервис — автосервис в Сургуте</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    body { overflow-x: hidden; }
   </style>
 </head>
-<body class="bg-white text-[#0F172A]">
+<body class="bg-white text-[#0F172A] font-sans">
 
   <!-- Header -->
   <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-    <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 md:px-8">
       <div class="text-2xl font-bold">Юг-ра Сервис</div>
-      <nav class="hidden md:flex space-x-6">
-        <a href="#features" class="text-[#64748B] hover:text-[#0F172A]">Почему выбирают</a>
-        <a href="#tabs" class="text-[#64748B] hover:text-[#0F172A]">Услуги</a>
-        <a href="#pricing" class="text-[#64748B] hover:text-[#0F172A]">Тарифы</a>
-        <a href="#faq" class="text-[#64748B] hover:text-[#0F172A]">FAQ</a>
-        <a href="#contacts" class="text-[#64748B] hover:text-[#0F172A]">Контакты</a>
+      <nav class="hidden md:flex space-x-6 text-[#64748B]">
+        <a href="#features" class="hover:text-[#0F172A] transition">Почему выбирают нас</a>
+        <a href="#tabs" class="hover:text-[#0F172A] transition">Услуги</a>
+        <a href="#pricing" class="hover:text-[#0F172A] transition">Тарифы</a>
+        <a href="#faq" class="hover:text-[#0F172A] transition">FAQ</a>
+        <a href="#contacts" class="hover:text-[#0F172A] transition">Контакты</a>
       </nav>
       <div class="flex items-center space-x-4">
-        <a href="tel:+79519693379" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Позвонить</a>
-        <button id="burger" class="md:hidden flex items-center p-2 rounded-md focus:outline-none">
+        <a href="tel:+79519693379" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-2 px-4 rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Позвонить</a>
+        <button id="burgerBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-200 transition">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
     </div>
     <!-- Mobile menu -->
     <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200">
-      <nav class="flex flex-col py-2">
-        <a href="#features" class="px-6 py-2 text-[#64748B] hover:text-[#0F172A]">Почему выбирают</a>
-        <a href="#tabs" class="px-6 py-2 text-[#64748B] hover:text-[#0F172A]">Услуги</a>
-        <a href="#pricing" class="px-6 py-2 text-[#64748B] hover:text-[#0F172A]">Тарифы</a>
-        <a href="#faq" class="px-6 py-2 text-[#64748B] hover:text-[#0F172A]">FAQ</a>
-        <a href="#contacts" class="px-6 py-2 text-[#64748B] hover:text-[#0F172A]">Контакты</a>
+      <nav class="flex flex-col space-y-2 py-4 px-6 text-[#64748B]">
+        <a href="#features" class="hover:text-[#0F172A] transition">Почему выбирают нас</a>
+        <a href="#tabs" class="hover:text-[#0F172A] transition">Услуги</a>
+        <a href="#pricing" class="hover:text-[#0F172A] transition">Тарифы</a>
+        <a href="#faq" class="hover:text-[#0F172A] transition">FAQ</a>
+        <a href="#contacts" class="hover:text-[#0F172A] transition">Контакты</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="py-20 md:py-28 bg-[#F8FAFC]">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+  <section class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-12 items-center">
       <!-- Left -->
       <div data-aos="fade-right">
-        <span class="inline-block bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm font-medium mb-4">№1 в г. Сургут</span>
-        <h1 class="text-4xl md:text-5xl font-extrabold text-[#0F172A] mb-4">Современный автосервис в г. Сургут — запишитесь за 15 секунд</h1>
-        <p class="text-lg text-[#64748B] mb-6">Профессиональный ремонт, диагностика и обслуживание любых марок автомобилей. Быстро, качественно, с гарантией.</p>
-        <form id="heroForm" class="flex flex-col sm:flex-row gap-3 mb-4">
-          <input type="tel" placeholder="+7 (___) ___‑__‑__" required class="flex-1 px-4 py-2 border border-slate-200/80 rounded-3xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <button type="button" id="openModal" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Получить расчёт</button>
+        <span class="inline-block bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm mb-4">№1 в г. Сургут</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-[#0F172A] mb-6">Современный автосервис в г. Сургут — запишитесь за 15 секунд</h1>
+        <p class="text-lg text-[#64748B] mb-8">Профессиональный сервис, оригинальные запчасти и гарантия качества. Оставьте телефон — мы рассчитаем стоимость за минуту.</p>
+        <form id="heroForm" class="flex flex-col sm:flex-row gap-4 mb-6">
+          <input type="tel" placeholder="+7 (___) ___‑__‑__" required class="flex-1 px-4 py-3 border border-slate-200/80 rounded-3xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button type="button" id="openModalBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-3xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Получить расчёт</button>
         </form>
-        <a href="https://t.me/+79519693379" target="_blank" class="inline-flex items-center px-5 py-2 bg-blue-50 text-blue-600 rounded-3xl shadow-md hover:bg-blue-100 transition">
-          <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>Telegram
+        <a href="https://t.me/+79519693379" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0F172A] border border-slate-200/80 px-4 py-2 rounded-3xl hover:bg-slate-100 transition">
+          <i data-lucide="send" class="w-5 h-5"></i>Telegram
         </a>
       </div>
       <!-- Right -->
-      <div class="flex justify-center" data-aos="fade-left">
-        <div class="relative w-72 h-[500px] rounded-[2.5rem] border-8 border-slate-900 shadow-2xl overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Автосервис" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 text-white">
-            <h2 class="text-xl font-bold">Юг-ра Сервис</h2>
-            <div class="flex items-center space-x-2 text-sm">
-              <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>
-              <span class="ml-2">4.9 ★</span>
+      <div class="flex justify-center md:justify-end" data-aos="fade-left">
+        <div class="relative rounded-[2.5rem] border-8 border-slate-900 shadow-2xl overflow-hidden w-80">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Автомобиль в сервисе" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex items-center justify-between text-white">
+              <div class="font-semibold">Юг-ра Сервис</div>
+              <div class="flex items-center gap-1"><i data-lucide="star" class="w-4 h-4 fill-current text-yellow-400"></i>4.9 ★</div>
+            </div>
+            <div class="flex space-x-2 mt-2">
+              <a href="tel:+79519693379" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 py-2 rounded-md"><i data-lucide="phone" class="w-5 h-5 inline-block"></i></a>
+              <a href="https://t.me/+79519693379" target="_blank" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 py-2 rounded-md"><i data-lucide="send" class="w-5 h-5 inline-block"></i></a>
             </div>
           </div>
         </div>
@@ -83,183 +91,159 @@
     </div>
   </section>
 
-  <!-- Modal -->
-  <div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-3xl shadow-xl max-w-md w-full p-6">
-      <h3 class="text-2xl font-bold mb-4">Спасибо!</h3>
-      <p class="mb-4">Мы получили ваш запрос и скоро свяжемся с вами.</p>
-      <button id="closeModal" class="mt-2 w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Закрыть</button>
-    </div>
-  </div>
-
   <!-- Features -->
-  <section id="features" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="features" class="py-20 bg-[#F8FAFC]">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Почему выбирают нас</h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="p-6 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="zoom-in">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up">
           <div class="text-5xl font-extrabold text-slate-200 mb-4">01</div>
           <i data-lucide="tool" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
-          <h3 class="text-xl font-semibold mb-2">Профессиональная команда</h3>
-          <p class="text-[#64748B]">Опытные мастера с сертификатами и постоянным обучением.</p>
+          <h3 class="font-semibold text-lg mb-2">Квалифицированные мастера</h3>
+          <p class="text-[#64748B] text-sm">Опытные специалисты с сертификатами и постоянным обучением.</p>
         </div>
-        <div class="p-6 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="zoom-in" data-aos-delay="100">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up" data-aos-delay="100">
           <div class="text-5xl font-extrabold text-slate-200 mb-4">02</div>
           <i data-lucide="clock" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
-          <h3 class="text-xl font-semibold mb-2">Быстрый сервис</h3>
-          <p class="text-[#64748B]">Среднее время обслуживания — 30 минут.</p>
+          <h3 class="font-semibold text-lg mb-2">Быстрый сервис</h3>
+          <p class="text-[#64748B] text-sm">Среднее время выполнения работ — 30 минут.</p>
         </div>
-        <div class="p-6 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="zoom-in" data-aos-delay="200">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up" data-aos-delay="200">
           <div class="text-5xl font-extrabold text-slate-200 mb-4">03</div>
-          <i data-lucide="shield" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
-          <h3 class="text-xl font-semibold mb-2">Гарантия качества</h3>
-          <p class="text-[#64748B]">Гарантия на все работы до 12 месяцев.</p>
+          <i data-lucide="shield-check" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-lg mb-2">Гарантия качества</h3>
+          <p class="text-[#64748B] text-sm">На все работы предоставляем гарантию до 12 месяцев.</p>
         </div>
-        <div class="p-6 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="zoom-in" data-aos-delay="300">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up" data-aos-delay="300">
           <div class="text-5xl font-extrabold text-slate-200 mb-4">04</div>
-          <i data-lucide="dollar-sign" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
-          <h3 class="text-xl font-semibold mb-2">Прозрачные цены</h3>
-          <p class="text-[#64748B]">Без скрытых платежей, фиксированные тарифы.</p>
+          <i data-lucide="map-pin" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-lg mb-2">Удобное расположение</h3>
+          <p class="text-[#64748B] text-sm">Центр Сургута, легко добраться любой транспортом.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Tabs -->
-  <section id="tabs" class="py-20 bg-[#F8FAFC]">
-    <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-3xl font-bold text-center mb-8">Услуги</h2>
-      <div class="flex justify-center mb-8 space-x-4">
-        <button class="tab-btn px-4 py-2 rounded-full bg-white shadow-md text-[#0F172A] data-[active]:bg-blue-50 data-[active]:text-blue-600" data-tab="1">Для частных клиентов</button>
-        <button class="tab-btn px-4 py-2 rounded-full bg-white shadow-md text-[#0F172A]" data-tab="2">Комплексное обслуживание</button>
-        <button class="tab-btn px-4 py-2 rounded-full bg-white shadow-md text-[#0F172A]" data-tab="3">Срочный выезд</button>
-      </div>
-      <div id="tabContent" class="grid md:grid-cols-2 gap-8">
-        <div class="tab-panel p-6 bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50" data-id="1">
-          <h3 class="text-2xl font-semibold mb-4">Для частных клиентов</h3>
-          <p class="text-[#64748B] mb-4">Техобслуживание, мелкий ремонт, диагностика, мойка.</p>
-          <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=800&q=80" alt="Частные клиенты" class="w-full h-48 object-cover rounded-2xl mb-4">
-          <button class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Записаться</button>
+  <section id="tabs" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12">Услуги</h2>
+      <div class="flex flex-col md:flex-row md:space-x-6">
+        <div class="flex md:flex-col gap-4 md:gap-2 mb-6 md:mb-0">
+          <button class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-xl bg-gray-100 text-[#0F172A] hover:bg-gray-200 transition" data-tab="1">Для частных клиентов</button>
+          <button class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-xl bg-gray-100 text-[#0F172A] hover:bg-gray-200 transition" data-tab="2">Комплексное обслуживание</button>
+          <button class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-xl bg-gray-100 text-[#0F172A] hover:bg-gray-200 transition" data-tab="3">Срочный выезд</button>
         </div>
-        <div class="tab-panel hidden p-6 bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50" data-id="2">
-          <h3 class="text-2xl font-semibold mb-4">Комплексное обслуживание</h3>
-          <p class="text-[#64748B] mb-4">Полный спектр работ: от замены масла до восстановления кузова.</p>
-          <img src="https://images.unsplash.com/photo-1520975928490-6a9f5b6e6c8b?auto=format&fit=crop&w=800&q=80" alt="Комплексное обслуживание" class="w-full h-48 object-cover rounded-2xl mb-4">
-          <button class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Записаться</button>
-        </div>
-        <div class="tab-panel hidden p-6 bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50" data-id="3">
-          <h3 class="text-2xl font-semibold mb-4">Срочный выезд</h3>
-          <p class="text-[#64748B] mb-4">Выезд мастера к клиенту в течение 1 часа.</p>
-          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Срочный выезд" class="w-full h-48 object-cover rounded-2xl mb-4">
-          <button class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Записаться</button>
+        <div class="flex-1 bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8" id="tabContent">
+          <!-- Content will be injected by JS -->
         </div>
       </div>
     </div>
   </section>
 
   <!-- Pricing -->
-  <section id="pricing" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="pricing" class="py-20 bg-[#F8FAFC]">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Пакеты и цены</h2>
       <div class="grid md:grid-cols-3 gap-8">
         <!-- Basic -->
-        <div class="p-8 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="fade-up">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up">
           <h3 class="text-2xl font-semibold mb-4">Базовый</h3>
-          <p class="text-4xl font-bold mb-4">1 200 ₽</p>
+          <p class="text-4xl font-bold mb-6">2 500 ₽</p>
           <ul class="text-left mb-6 space-y-2">
             <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Диагностика</li>
             <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Замена масла</li>
-            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Тормозные колодки</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Технический осмотр</li>
           </ul>
-          <button class="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Выбрать пакет</button>
+          <button class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Выбрать пакет</button>
         </div>
         <!-- Optimal -->
-        <div class="p-8 bg-white rounded-3xl border-2 border-blue-600 shadow-xl shadow-slate-200/50 text-center relative" data-aos="fade-up" data-aos-delay="100">
-          <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">Самый популярный</span>
+        <div class="bg-white rounded-3xl border-2 border-blue-600 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+          <span class="inline-block bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm mb-4">Самый популярный</span>
           <h3 class="text-2xl font-semibold mb-4">Оптимальный</h3>
-          <p class="text-4xl font-bold mb-4">2 500 ₽</p>
+          <p class="text-4xl font-bold mb-6">4 500 ₽</p>
           <ul class="text-left mb-6 space-y-2">
             <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Все из базового</li>
-            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Замена фильтров</li>
-            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Балансировка колес</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Замена тормозных колодок</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Кондиционер</li>
           </ul>
-          <button class="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Выбрать пакет</button>
+          <button class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Выбрать пакет</button>
         </div>
         <!-- Premium -->
-        <div class="p-8 bg-[#F8FAFC] rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 text-center" data-aos="fade-up" data-aos-delay="200">
           <h3 class="text-2xl font-semibold mb-4">Премиум</h3>
-          <p class="text-4xl font-bold mb-4">4 500 ₽</p>
+          <p class="text-4xl font-bold mb-6">7 500 ₽</p>
           <ul class="text-left mb-6 space-y-2">
             <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Все из оптимального</li>
-            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Полный сервис</li>
-            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Бесплатный выезд мастера</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Полная диагностика</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-blue-600 mr-2"></i>Покраска кузова</li>
           </ul>
-          <button class="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">Выбрать пакет</button>
+          <button class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Выбрать пакет</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Trust Counter -->
-  <section class="py-20 bg-[#F8FAFC]">
-    <div class="max-w-7xl mx-auto px-6 text-center">
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-8 text-center">
       <h2 class="text-4xl font-extrabold mb-8">4 850+ довольных клиентов в г. Сургут</h2>
       <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 bg-white rounded-3xl shadow-xl">
-          <p class="text-xl font-medium mb-4">«Отличный сервис, быстро и качественно!»</p>
-          <p class="text-[#64748B]">Алексей, 2023</p>
+        <div class="bg-[#F8FAFC] rounded-3xl p-6 shadow-xl shadow-slate-200/50">
+          <p class="italic text-[#64748B]">«Отличный сервис, быстро и без лишних вопросов!»</p>
+          <p class="mt-4 font-semibold">Иван П.</p>
         </div>
-        <div class="p-6 bg-white rounded-3xl shadow-xl">
-          <p class="text-xl font-medium mb-4">«Рекомендую всем автолюбителям!»</p>
-          <p class="text-[#64748B]">Ирина, 2024</p>
-        </div>
-        <div class="p-6 bg-white rounded-3xl shadow-xl">
-          <p class="text-xl font-medium mb-4">«Профессионалы своего дела.»</p>
-          <p class="text-[#64748B]">Дмитрий, 2024</p>
+        <div class="bg-[#F8FAFC] rounded-3xl p-6 shadow-xl shadow-slate-200/50">
+          <p class="italic text-[#64748B]">«Ребята знают своё дело, рекомендую всем!»</p>
+          <p class="mt-4 font-semibold">Елена К.</p>
+        < /div>
+        <div class="bg-[#F8FAFC] rounded-3xl p-6 shadow-xl shadow-slate-200/50">
+          <p class="italic text-[#64748B]">«Всегда приходят в срок, цены адекватные.»</p>
+          <p class="mt-4 font-semibold">Алексей С.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="py-20 bg-white">
-    <div class="max-w-4xl mx-auto px-6">
+  <section id="faq" class="py-20 bg-[#F8FAFC]">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Часто задаваемые вопросы</h2>
       <div class="space-y-4">
         <div class="border border-slate-200/80 rounded-3xl overflow-hidden">
-          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-btn">
-            <span class="font-medium">Как записаться на сервис?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-200"></i>
+          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-toggle">
+            <span class="font-medium text-[#0F172A]">Как записаться на обслуживание?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transform transition"></i>
           </button>
           <div class="px-6 py-4 hidden faq-content text-[#64748B]">
-            Вы можете оставить заявку в форме выше, позвонить по телефону +7 951 969‑33‑79 или написать в Telegram.
+            Оставьте свой номер в форме выше или позвоните по телефону +7 951 969‑33‑79. Мы свяжемся с вами в течение 5 минут.
           </div>
         </div>
         <div class="border border-slate-200/80 rounded-3xl overflow-hidden">
-          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-btn">
-            <span class="font-medium">Сколько времени занимает обычный ремонт?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-200"></i>
+          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-toggle">
+            <span class="font-medium text-[#0F172A]">Какие виды оплаты принимаете?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transform transition"></i>
           </button>
           <div class="px-6 py-4 hidden faq-content text-[#64748B]">
-            В среднем 30–60 минут, в зависимости от сложности задачи.
+            Принимаем наличные, карты Visa/MasterCard, а также онлайн‑платежи через СБП.
           </div>
         </div>
         <div class="border border-slate-200/80 rounded-3xl overflow-hidden">
-          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-btn">
-            <span class="font-medium">Есть ли гарантия на выполненные работы?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-200"></i>
+          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-toggle">
+            <span class="font-medium text-[#0F172A]">Есть ли гарантия на работы?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transform transition"></i>
           </button>
           <div class="px-6 py-4 hidden faq-content text-[#64748B]">
-            Да, мы предоставляем гарантию до 12 месяцев на все виды работ.
+            Да, на все виды работ предоставляем гарантию от 3 до 12 месяцев в зависимости от услуги.
           </div>
         </div>
         <div class="border border-slate-200/80 rounded-3xl overflow-hidden">
-          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-btn">
-            <span class="font-medium">Можно ли вызвать мастера на дом?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-200"></i>
+          <button class="w-full text-left px-6 py-4 flex justify-between items-center faq-toggle">
+            <span class="font-medium text-[#0F172A]">Можно ли вызвать мастера к дому?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transform transition"></i>
           </button>
           <div class="px-6 py-4 hidden faq-content text-[#64748B]">
-            Да, услуга «Срочный выезд» предусматривает выезд мастера в течение часа.
+            Да, услуга «Срочный выезд» подразумевает выезд мастера к клиенту в пределах Сургута.
           </div>
         </div>
       </div>
@@ -267,70 +251,119 @@
   </section>
 
   <!-- Contacts -->
-  <section id="contacts" class="py-20 bg-[#F8FAFC]">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
-      <div class="bg-white rounded-3xl p-8 shadow-xl border border-slate-200/80">
-        <h3 class="text-2xl font-semibold mb-4">Контакты</h3>
-        <p class="text-[#64748B] mb-2"><i data-lucide="map-pin" class="w-5 h-5 inline-block mr-2"></i>Ханты-Мансийский автономный округ — Югра, Сургут, улица Генерала Иванова, 4, корп. 10</p>
-        <p class="text-[#64748B] mb-4"><i data-lucide="clock" class="w-5 h-5 inline-block mr-2"></i>Пн‑Вс: 08:00‑22:00</p>
-        <div class="flex space-x-4">
-          <a href="tel:+79519693379" class="flex items-center px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg">
-            <i data-lucide="phone" class="w-5 h-5 mr-2"></i>Позвонить
-          </a>
-          <a href="https://t.me/+79519693379" target="_blank" class="flex items-center px-4 py-2 bg-blue-50 text-blue-600 rounded-3xl shadow-md">
-            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>Telegram
-          </a>
+  <section id="contacts" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12">Контакты</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 space-y-4" data-aos="fade-right">
+          <p class="text-[#0F172A] font-semibold">Юг-ра Сервис</p>
+          <p class="text-[#64748B]">Ханты-Мансийский автономный округ — Югра, Сургут, улица Генерала Иванова, 4, корп. 10</p>
+          <p class="text-[#64748B]">Телефон: <a href="tel:+79519693379" class="text-blue-600 hover:underline">+7 951 969‑33‑79</a></p>
+          <div class="flex space-x-4 mt-4">
+            <a href="tel:+79519693379" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-xl">
+              <i data-lucide="phone" class="w-5 h-5"></i>Позвонить
+            </a>
+            <a href="https://t.me/+79519693379" target="_blank" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl">
+              <i data-lucide="send" class="w-5 h-5"></i>Telegram
+            </a>
+          </div>
         </div>
-      </div>
-      <div>
-        <iframe src="https://yandex.rumap-widget/v1/?text=%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%2C%20%D0%A5%D0%B0%D0%BD%D1%82%D1%8B-%D0%9C%D0%B0%D0%BD%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%20%E2%80%94%20%D0%AE%D0%B3%D1%80%D0%B0%2C%20%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%2C%204%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%2010&z=15" width="100%" height="320" frameborder="0" class="rounded-3xl"></iframe>
+        <div class="rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50" data-aos="fade-left">
+          <iframe src="https://yandex.rumap-widget/v1/?text=%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%2C%20%D0%A5%D0%B0%D0%BD%D1%82%D1%8B-%D0%9C%D0%B0%D0%BD%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%20%E2%80%94%20%D0%AE%D0%B3%D1%80%D0%B0%2C%20%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%2C%204%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%2010&z=15" width="100%" height="320" frameborder="0" class="rounded-3xl"></iframe>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-3xl w-full max-w-md p-8 shadow-xl">
+      <h3 class="text-2xl font-semibold mb-4">Спасибо!</h3>
+      <p class="mb-6 text-[#64748B]">Мы получили ваш запрос. В ближайшее время свяжемся с вами для уточнения расчёта.</p>
+      <button id="closeModalBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 w-full rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">Закрыть</button>
+    </div>
+  </div>
+
   <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    // Burger menu
-    const burger = document.getElementById('burger');
+    // Mobile menu toggle
+    const burgerBtn = document.getElementById('burgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => {
+    burgerBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
 
-    // Modal
+    // Modal handling
     const modal = document.getElementById('modal');
-    const openModalBtn = document.getElementById('openModal');
-    const closeModalBtn = document.getElementById('closeModal');
-    openModalBtn.addEventListener('click', () => modal.classList.remove('hidden'));
-    closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    openModalBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+    // Close modal on overlay click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
 
     // Tabs
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    tabButtons.forEach(btn => {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const tabContent = document.getElementById('tabContent');
+    const tabData = {
+      1: {
+        title: 'Для частных клиентов',
+        img: 'https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=800&q=80',
+        description: 'Базовое обслуживание, диагностика и ремонт легковых автомобилей.',
+        button: 'Записаться'
+      },
+      2: {
+        title: 'Комплексное обслуживание',
+        img: 'https://images.unsplash.com/photo-1581092580491-0b7c5e8e8b0a?auto=format&fit=crop&w=800&q=80',
+        description: 'Полный спектр услуг: ТО, ремонт, кузовные работы, диагностика.',
+        button: 'Записаться'
+      },
+      3: {
+        title: 'Срочный выезд',
+        img: 'https://images.unsplash.com/photo-1517142089942-5c5f4f0d5d4d?auto=format&fit=crop&w=800&q=80',
+        description: 'Выезд мастера к вам на дом в течение часа после заявки.',
+        button: 'Записаться'
+      }
+    };
+    function renderTab(id) {
+      const data = tabData[id];
+      tabContent.innerHTML = `
+        <h3 class="text-2xl font-bold mb-4">${data.title}</h3>
+        <img src="${data.img}" alt="${data.title}" class="w-full h-48 object-cover rounded-xl mb-4">
+        <p class="text-[#64748B] mb-6">${data.description}</p>
+        <button class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:opacity-90 transition">${data.button}</button>
+      `;
+    }
+    tabs.forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach(b => b.dataset.active = '');
-        btn.dataset.active = 'true';
-        tabPanels.forEach(p => p.classList.toggle('hidden', p.dataset.id !== target));
+        tabs.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+        btn.classList.add('bg-blue-600', 'text-white');
+        renderTab(btn.dataset.tab);
       });
     });
-    // Set initial active tab
-    tabButtons[0].click();
+    // Initialize first tab
+    tabs[0].click();
 
-    // FAQ Accordion
-    const faqButtons = document.querySelectorAll('.faq-btn');
-    faqButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('i');
+    // FAQ accordion
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('i');
         const isOpen = !content.classList.contains('hidden');
-        content.classList.toggle('hidden', isOpen);
-        icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180', !isOpen);
       });
     });
-  </script>
-  <script>
+
+    // Initialize AOS and icons
     lucide.createIcons();
     AOS.init({ duration: 600, once: true });
   </script>
