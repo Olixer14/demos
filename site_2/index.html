@@ -2,148 +2,379 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Сибирь — автосервис в Нижневартовске</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сибирь — автосервис в Нижневартовске</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <style>
-    body {font-family: 'Manrope', sans-serif; background:#090D16; color:#E2E8F0;}
-    .glass {background:rgba(255,255,255,0.05); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.1);}
-    .gradient-accent {background:linear-gradient(135deg, #ff7e5f, #feb47b);}
-    .gradient-accent-blue {background:linear-gradient(135deg, #00c6ff, #0072ff);}
-    .hero-bg {background-image:url('https://source.unsplash.com/1600x900/?car,workshop');}
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; overflow-x: hidden; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-gray-100 text-gray-900">
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 glass backdrop-blur-md flex items-center justify-between px-6 py-4 rounded-b-2xl">
-    <div class="flex items-center space-x-3">
-      <i data-lucide="wrench" class="w-8 h-8 text-amber-400"></i>
-      <span class="text-2xl font-semibold text-white">Сибирь</span>
-    </div>
-    <div class="flex items-center space-x-4">
-      <span class="px-3 py-1 bg-gradient-to-r from-emerald-400 to-cyan-500 text-sm rounded-full font-medium">Работаем в г. Нижневартовск</span>
-      <a href="tel:+79527133640" class="flex items-center space-x-1 text-amber-300 hover:text-amber-100 transition">
-        <i data-lucide="phone" class="w-5 h-5"></i><span>+7 (952) 713‑36‑40</span>
-      </a>
-      <a href="https://wa.me/79527133640" target="_blank" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-xl font-medium flex items-center space-x-2 transition">
-        <i data-lucide="message-circle" class="w-5 h-5"></i><span>WhatsApp</span>
-      </a>
+  <header class="sticky top-0 z-50 bg-[#090D16]/80 backdrop-blur-md px-4 md:px-8 flex items-center justify-between h-16">
+    <a href="#" class="text-white text-2xl font-bold">Сибирь</a>
+    <nav class="hidden md:flex space-x-6 text-white">
+      <a href="#services" class="hover:underline">Услуги</a>
+      <a href="#calc" class="hover:underline">Калькулятор</a>
+      <a href="#works" class="hover:underline">Работы</a>
+      <a href="#faq" class="hover:underline">FAQ</a>
+      <a href="#contacts" class="hover:underline">Контакты</a>
+    </nav>
+    <div class="flex items-center space-x-4 text-white">
+      <a href="tel:+79527133640" class="flex items-center hover:text-gray-300"><i data-lucide="phone" class="w-5 h-5 mr-1"></i>+7 (952) 713‑36‑40</a>
+      <a href="https://wa.me/79527133640" target="_blank" class="flex items-center hover:text-gray-300"><i data-lucide="message-circle" class="w-5 h-5 mr-1"></i>WhatsApp</a>
+      <button id="burgerBtn" class="md:hidden flex flex-col space-y-1.5">
+        <span class="block w-6 h-0.5 bg-white"></span>
+        <span class="block w-6 h-0.5 bg-white"></span>
+        <span class="block w-6 h-0.5 bg-white"></span>
+      </button>
     </div>
   </header>
 
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-[#090D16]/90 backdrop-blur-md flex flex-col items-center justify-center space-y-6 text-white text-xl hidden">
+    <a href="#services" class="hover:underline">Услуги</a>
+    <a href="#calc" class="hover:underline">Калькулятор</a>
+    <a href="#works" class="hover:underline">Работы</a>
+    <a href="#faq" class="hover:underline">FAQ</a>
+    <a href="#contacts" class="hover:underline">Контакты</a>
+    <button id="closeMobileMenu" class="mt-4 underline">Закрыть</button>
+  </div>
+
   <!-- Hero -->
-  <section id="hero" class="relative h-screen flex items-center justify-center text-center text-white">
-    <div class="absolute inset-0 hero-bg bg-center bg-cover"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-black/70 to-black/90"></div>
-    <div class="relative z-10 max-w-4xl mx-auto px-4">
-      <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-accent bg-clip-text text-transparent">
-        Профессиональный автосервис «Сибирь» в Нижневартовске
-      </h1>
-      <p class="text-lg md:text-xl mb-8">Мы заботимся о вашем авто как о своем — быстро, качественно и с гарантией.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div class="glass p-4 rounded-2xl shadow-lg">
-          <h3 class="text-2xl font-semibold text-amber-300">12 месяцев</h3>
-          <p class="text-sm">Гарантия на все работы</p>
+  <section class="relative h-[80vh] flex items-center justify-center text-center text-white" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position:center;">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 to-black/30"></div>
+    <div class="relative z-10 max-w-2xl px-4" data-aos="fade-up">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Автосервис «Сибирь» в Нижневартовске</h1>
+      <p class="mb-6">Профессиональный ремонт и обслуживание автомобилей любой марки</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm mb-8">
+        <div class="bg-white/10 p-3 rounded">
+          <p class="font-semibold">10 лет на рынке</p>
         </div>
-        <div class="glass p-4 rounded-2xl shadow-lg">
-          <h3 class="text-2xl font-semibold text-amber-300">4.9 ★</h3>
-          <p class="text-sm">Рейтинг клиентов</p>
+        <div class="bg-white/10 p-3 rounded">
+          <p class="font-semibold">Бесплатный осмотр</p>
         </div>
-        <div class="glass p-4 rounded-2xl shadow-lg">
-          <h3 class="text-2xl font-semibold text-amber-300">В тот же день</h3>
-          <p class="text-sm">Приём без очереди</p>
+        <div class="bg-white/10 p-3 rounded">
+          <p class="font-semibold">Гарантия 12 месяцев</p>
         </div>
       </div>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <button onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'});"
-                class="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl font-medium hover:scale-105 transform transition">
-          Рассчитать стоимость
-        </button>
-        <a href="https://wa.me/79527133640" target="_blank"
-           class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-medium flex items-center justify-center gap-2 hover:scale-105 transform transition">
-          <i data-lucide="message-circle" class="w-5 h-5"></i> Написать в WhatsApp
-        </a>
+      <div class="flex flex-col md:flex-row justify-center gap-4">
+        <a href="#calc" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded transition">Рассчитать цену</a>
+        <a href="tel:+79527133640" class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded transition">Позвонить</a>
       </div>
     </div>
   </section>
 
   <!-- Services -->
-  <section id="services" class="py-20 bg-[#090D16]">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-4xl font-bold text-center text-white mb-12 gradient-accent-blue bg-clip-text text-transparent">Услуги и цены</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  <section id="services" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Услуги и цены</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Service Card Template -->
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="oil-can" class="w-10 h-10 text-amber-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Замена масла</h3>
-          <p class="mb-4 text-sm">Полный сервис замены масла и фильтра.</p>
-          <p class="text-xl font-bold mb-4">2 500 ₽</p>
-          <button onclick="openModal('Замена масла')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Техническое обслуживание</h3>
+          <p class="text-gray-600 mb-4">Замена масла, фильтров, проверка систем.</p>
+          <p class="text-2xl font-bold mb-4">5 000 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Техническое обслуживание" data-price="5000">Записаться</button>
         </div>
-
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="car" class="w-10 h-10 text-emerald-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Техобслуживание</h3>
-          <p class="mb-4 text-sm">Комплексный осмотр и обслуживание.</p>
-          <p class="text-xl font-bold mb-4">5 000 ₽</p>
-          <button onclick="openModal('Техобслуживание')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Диагностика двигателя</h3>
+          <p class="text-gray-600 mb-4">Полный комплекс проверок.</p>
+          <p class="text-2xl font-bold mb-4">3 500 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Диагностика двигателя" data-price="3500">Записаться</button>
         </div>
-
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="wrench" class="w-10 h-10 text-cyan-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Ремонт двигателя</h3>
-          <p class="mb-4 text-sm">Диагностика и ремонт всех узлов.</p>
-          <p class="text-xl font-bold mb-4">от 8 000 ₽</p>
-          <button onclick="openModal('Ремонт двигателя')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Ремонт тормозной системы</h3>
+          <p class="text-gray-600 mb-4">Замена колодок, дисков, жидкости.</p>
+          <p class="text-2xl font-bold mb-4">6 200 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Ремонт тормозной системы" data-price="6200">Записаться</button>
         </div>
-
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="settings" class="w-10 h-10 text-purple-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Диагностика</h3>
-          <p class="mb-4 text-sm">Полный скан всех систем автомобиля.</p>
-          <p class="text-xl font-bold mb-4">1 200 ₽</p>
-          <button onclick="openModal('Диагностика')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Замена АКПП</h3>
+          <p class="text-gray-600 mb-4">Полный сервис автоматических коробок.</p>
+          <p class="text-2xl font-bold mb-4">12 000 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Замена АКПП" data-price="12000">Записаться</button>
         </div>
-
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="air-ventilator" class="w-10 h-10 text-pink-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Кондиционер</h3>
-          <p class="mb-4 text-sm">Заправка и ремонт систем КОНДИЦИОНЕРА.</p>
-          <p class="text-xl font-bold mb-4">3 500 ₽</p>
-          <button onclick="openModal('Кондиционер')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Шиномонтаж</h3>
+          <p class="text-gray-600 mb-4">Балансировка, смена шин.</p>
+          <p class="text-2xl font-bold mb-4">2 500 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Шиномонтаж" data-price="2500">Записаться</button>
         </div>
-
-        <div class="glass p-6 rounded-2xl shadow-lg hover:scale-105 transform transition">
-          <i data-lucide="sparkles" class="w-10 h-10 text-yellow-400 mb-4"></i>
-          <h3 class="text-2xl font-semibold mb-2">Полировка кузова</h3>
-          <p class="mb-4 text-sm">Восстановление блеска и защита лакокрасочного покрытия.</p>
-          <p class="text-xl font-bold mb-4">4 200 ₽</p>
-          <button onclick="openModal('Полировка кузова')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium hover:scale-105 transform transition">
-            Записаться
-          </button>
+        <div class="bg-gray-50 p-6 rounded-lg shadow hover:shadow-lg transition" data-aos="fade-up">
+          <h3 class="text-xl font-semibold mb-2">Электрооборудование</h3>
+          <p class="text-gray-600 mb-4">Ремонт и замена электроники.</p>
+          <p class="text-2xl font-bold mb-4">4 800 ₽</p>
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded" data-service="Электрооборудование" data-price="4800">Записаться</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Modal -->
-  <div id="modal" class="fixed inset-0 bg-black/60 flex items-center justify-center hidden z-50">
-    <div class="bg-[#090D16] glass p-8 rounded-2xl max-w-md w-full relative">
-      <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-400 hover:text-white">
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-      <h3 id="modal-title" class="text-2xl font-semibold mb-4 text-white"></h3>
-      <p class="mb-6 text-gray-300">Остав
+  <!-- Calculator -->
+  <section id="calc" class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Онлайн‑калькулятор</h2>
+      <form id="calcForm" class="space-y-4" data-aos="fade-up">
+        <div class="flex flex-col space-y-2">
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="5000" value="Техническое обслуживание"> Техническое обслуживание — 5 000 ₽</label>
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="3500" value="Диагностика двигателя"> Диагностика двигателя — 3 500 ₽</label>
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="6200" value="Ремонт тормозной системы"> Ремонт тормозной системы — 6 200 ₽</label>
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="12000" value="Замена АКПП"> Замена АКПП — 12 000 ₽</label>
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="2500" value="Шиномонтаж"> Шиномонтаж — 2 500 ₽</label>
+          <label class="flex items-center"><input type="checkbox" class="mr-2" data-price="4800" value="Электрооборудование"> Электрооборудование — 4 800 ₽</label>
+        </div>
+        <p class="text-xl font-semibold">Итого без скидки: <span id="totalNoDiscount">0</span> ₽</p>
+        <p class="text-xl font-semibold text-indigo-600">С учётом 10% скидки: <span id="totalDiscounted">0</span> ₽</p>
+        <a id="whatsappLink" href="#" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded transition disabled:opacity-50 disabled:pointer-events-none">Зафиксировать цену в WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- Works Gallery -->
+  <section id="works" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Галерея работ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-100 rounded-lg overflow-hidden shadow" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Работа 1" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold mb-2">Тормозная система</h3>
+            <p class="text-sm mb-1">Срок: 2 дня</p>
+            <p class="text-sm">Стоимость: 6 200 ₽</p>
+          </div>
+        </div>
+        <div class="bg-gray-100 rounded-lg overflow-hidden shadow" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Работа 2" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold mb-2">Диагностика двигателя</h3>
+            <p class="text-sm mb-1">Срок: 1 день</p>
+            <p class="text-sm">Стоимость: 3 500 ₽</p>
+          </div>
+        </div>
+        <div class="bg-gray-100 rounded-lg overflow-hidden shadow" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" alt="Работа 3" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold mb-2">Шиномонтаж</h3>
+            <p class="text-sm mb-1">Срок: 0.5 дня</p>
+            <p class="text-sm">Стоимость: 2 500 ₽</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Часто задаваемые вопросы</h2>
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg shadow p-4" data-aos="fade-up">
+          <button class="w-full text-left flex justify-between items-center faq-question">
+            <span>Какие марки автомобилей вы обслуживаете?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="mt-2 hidden faq-answer">
+            <p>Мы работаем со всеми марками, от отечественных до импортных.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4" data-aos="fade-up">
+          <button class="w-full text-left flex justify-between items-center faq-question">
+            <span>Сколько времени занимает обычный ТО?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="mt-2 hidden faq-answer">
+            <p>Обычно 2–3 часа, в зависимости от объёма работ.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4" data-aos="fade-up">
+          <button class="w-full text-left flex justify-between items-center faq-question">
+            <span>Есть ли гарантия на выполненные работы?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="mt-2 hidden faq-answer">
+            <p>Да, предоставляем гарантию 12 месяцев на все виды услуг.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4" data-aos="fade-up">
+          <button class="w-full text-left flex justify-between items-center faq-question">
+            <span>Можно ли записаться онлайн?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+          </button>
+          <div class="mt-2 hidden faq-answer">
+            <p>Конечно! Используйте форму записи в разделе «Услуги» или наш калькулятор.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Отзывы клиентов</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 p-6 rounded-lg shadow" data-aos="fade-up">
+          <p class="mb-4">"Отличный сервис! Быстро и качественно заменили тормозные колодки."</p>
+          <div class="flex items-center">
+            <span class="font-semibold mr-2">Иван П.</span>
+            <div class="flex">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow" data-aos="fade-up">
+          <p class="mb-4">"Понравилось отношение персонала и чистота в мастерской."</p>
+          <div class="flex items-center">
+            <span class="font-semibold mr-2">Ольга С.</span>
+            <div class="flex">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow" data-aos="fade-up">
+          <p class="mb-4">"Рекомендую всем автолюбителям Нижневартовска!"</p>
+          <div class="flex items-center">
+            <span class="font-semibold mr-2">Алексей К.</span>
+            <div class="flex">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+      <h2 class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Контакты</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div data-aos="fade-up">
+          <h3 class="font-semibold mb-2">Адрес</h3>
+          <p>Ханты-Мансийский автономный округ — Югра, Нижневартовск, улица Менделеева, 3Б</p>
+          <h3 class="font-semibold mt-4 mb-2">Телефон</h3>
+          <p><a href="tel:+79527133640" class="text-indigo-600 hover:underline">+7 (952) 713‑36‑40</a></p>
+          <h3 class="font-semibold mt-4 mb-2">Режим работы</h3>
+          <p>Пн‑Вс: 08:00 — 20:00</p>
+        </div>
+        <div data-aos="fade-up">
+          <iframe src="https://yandex.rumap-widget/v1/?text=%EF%BB%BF%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B2%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D0%A5%D0%B0%D0%BD%D1%82%D1%8B-%D0%9C%D0%B0%D0%BD%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%20%E2%80%94%20%D0%AE%D0%B3%D1%80%D0%B0%2C%20%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B2%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B5%D0%BD%D0%B4%D0%B5%D0%BB%D0%B5%D0%B5%D0%B2%D0%B0%2C%203%D0%91&z=15" width="100%" height="320" frameborder="0" class="rounded-2xl"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Booking -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+      <button id="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-xl font-semibold mb-4">Записаться на услугу</h3>
+      <form id="bookingForm">
+        <div class="mb-4">
+          <label class="block mb-1">Имя</label>
+          <input type="text" required class="w-full border rounded px-3 py-2">
+        </div>
+        <div class="mb-4">
+          <label class="block mb-1">Телефон</label>
+          <input type="tel" required class="w-full border rounded px-3 py-2">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Burger menu
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMobile = document.getElementById('closeMobileMenu');
+    burgerBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    closeMobile.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    // Modal handling
+    const modal = document.getElementById('bookingModal');
+    const closeModal = document.getElementById('closeModal');
+    document.querySelectorAll('[data-service]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+    });
+    closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Заявка отправлена! Мы скоро свяжемся с вами.');
+      modal.classList.add('hidden');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        answer.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // Calculator
+    const calcForm = document.getElementById('calcForm');
+    const totalNoDiscountEl = document.getElementById('totalNoDiscount');
+    const totalDiscountedEl = document.getElementById('totalDiscounted');
+    const whatsappLink = document.getElementById('whatsappLink');
+
+    function updateCalc() {
+      const checks = calcForm.querySelectorAll('input[type="checkbox"]:checked');
+      let sum = 0;
+      let services = [];
+      checks.forEach(ch => {
+        const price = parseInt(ch.dataset.price);
+        sum += price;
+        services.push(ch.value);
+      });
+      const discounted = Math.round(sum * 0.9);
+      totalNoDiscountEl.textContent = sum.toLocaleString();
+      totalDiscountedEl.textContent = discounted.toLocaleString();
+
+      if (services.length) {
+        const text = `Здравствуйте! Хочу заказать: ${services.join(', ')}. Общая стоимость со скидкой 10%: ${discounted} ₽.`;
+        const url = `https://wa.me/79527133640?text=${encodeURIComponent(text)}`;
+        whatsappLink.href = url;
+        whatsappLink.classList.remove('disabled', 'opacity-50', 'pointer-events-none');
+      } else {
+        whatsappLink.href = '#';
+        whatsappLink.classList.add('disabled', 'opacity-50', 'pointer-events-none');
+      }
+    }
+
+    calcForm.addEventListener('change', updateCalc);
+    updateCalc();
+  </script>
+  <script>
+    lucide.createIcons();
+    AOS.init({ duration: 700, once: true });
+  </script>
+</body>
+</html>
